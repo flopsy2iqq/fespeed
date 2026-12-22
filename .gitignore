@@ -1,0 +1,35 @@
+# Build output
+/build/
+/bin/
+*.exe
+*.dll
+*.syso
+
+# Go
+*.test
+*.out
+/vendor/
+
+# Frontend
+node_modules/
+dist/
+.vite/
+
+# Wails
+cmd/fespeed/frontend/bindings/
+
+# Local runtime data and logs
+*.log
+restore.json
+
+# This machine's build settings
+/scripts/devenv.local.ps1
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# The embedded, signed Wintun DLL is part of the source tree.
+!internal/install/wintun/amd64/wintun.dll

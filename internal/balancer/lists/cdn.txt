@@ -1,0 +1,56 @@
+# CDN download hosts (spec 6.5). A host matches when it equals an entry or
+# ends with "." + entry. In Stable mode flows to these hosts are not bound to
+# a link and are placed like in Max mode. Download hosts only: login, store
+# and account domains must never be listed here.
+
+# Spec 6.5 initial list
+steamcontent.com
+steampipe.akamaized.net
+windowsupdate.com
+delivery.mp.microsoft.com
+download.epicgames.com
+epicgamescdn.com
+googlevideo.com
+
+# Steam (uklans/cache-domains steam.txt)
+cs.steampowered.com
+steampipe-kr.akamaized.net
+steampipe-partner.akamaized.net
+edgecast.steamstatic.com
+steam.apac.qtlglb.com
+
+# Blizzard (uklans/cache-domains blizzard.txt)
+dist.blizzard.com
+dist.blizzard.com.edgesuite.net
+cdn.blizzard.com
+level3.blizzard.com
+edgecast.blizzard.com
+llnw.blizzard.com
+blizzard.vo.llnwd.net
+blzddist1-a.akamaihd.net
+blzddist2-a.akamaihd.net
+blzddist3-a.akamaihd.net
+blzddist4-a.akamaihd.net
+
+# Riot (uklans/cache-domains riot.txt)
+l3cdn.riotgames.com
+riotgamespatcher-a.akamaihd.net
+riotgamespatcher-a.akamaihd.net.edgesuite.net
+dyn.riotcdn.net
+
+# Epic Games (uklans/cache-domains epicgames.txt)
+download2.epicgames.com
+download3.epicgames.com
+download4.epicgames.com
+fastly-download.epicgames.com
+epicgames-download1.akamaized.net
+
+# Windows Update (uklans/cache-domains windowsupdate.txt)
+dl.delivery.mp.microsoft.com
+officecdn.microsoft.com
+officecdn.microsoft.com.edgesuite.net
+amupdatedl.microsoft.com
+amupdatedl2.microsoft.com
+amupdatedl3.microsoft.com
+amupdatedl4.microsoft.com
+amupdatedl5.microsoft.com

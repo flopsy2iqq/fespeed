@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fespeed</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="titlebar" data-drag>
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+      <path class="mobile" d="M3 14.5h3.5a3 3 0 0 0 3-3v-2a5.5 5.5 0 0 1 5.5-5.5h6" />
+      <path class="cable" d="M12.5 22v-12.5a2.5 2.5 0 0 1 2.5-2.5h6M12.5 14.5h6.5" />
+    </svg>
+    <span class="appname">fespeed</span>
+    <span class="spacer"></span>
+    <button class="icon-btn" id="btn-sources" title="Источники" aria-label="Источники">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-settings" title="Настройки" aria-label="Настройки">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-min" title="Свернуть" aria-label="Свернуть">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>
+    </button>
+    <button class="icon-btn close" id="btn-close" title="Скрыть в трей" aria-label="Скрыть в трей">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>
+    </button>
+  </header>
+
+  <div class="warnings" id="warnings" role="status" aria-live="polite"></div>
+
+  <main class="main">
+    <section class="hero">
+      <button class="power" id="power" aria-pressed="false" aria-label="Включить или выключить">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.6a8 8 0 1 0 11.4 0"/></svg>
+      </button>
+      <div class="hero-text">
+        <p class="status" id="status">Подключение к службе</p>
+        <p class="total"><span id="total">0</span><span class="unit">Мбит/с</span></p>
+        <p class="sub" id="sub">&nbsp;</p>
+      </div>
+    </section>
+
+    <section class="braid" aria-label="Скорость по источникам за минуту">
+      <span class="braid-max" id="scale-max"></span>
+      <canvas id="chart"></canvas>
+      <div class="braid-scale"><span>минута назад</span><span>сейчас</span></div>
+    </section>
+
+    <div class="mode" role="radiogroup" aria-label="Режим">
+      <button role="radio" data-mode="stable" aria-checked="true">
+        <strong>Стабильно</strong><span>сайт держится одного источника</span>
+      </button>
+      <button role="radio" data-mode="max" aria-checked="false">
+        <strong>Максимум</strong><span>каждое соединение отдельно</span>
+      </button>
+    </div>
+
+    <section class="lanes" id="lanes" aria-label="Источники"></section>
+  </main>
+
+  <footer class="foot">
+    <span id="sensitive">&nbsp;</span>
+    <button class="text-btn" id="btn-flows">Потоки <span id="flow-count">0</span></button>
+  </footer>
+
+  <!-- Sheets -->
+  <section class="sheet" id="sheet-sources" aria-hidden="true" aria-labelledby="sources-title">
+    <header class="sheet-head">
+      <h2 id="sources-title">Источники</h2>
+      <button class="text-btn" data-close>Готово</button>
+    </header>
+    <p class="hint">Отметьте адаптеры, через которые идёт интернет. Основной источник несёт локальную сеть и имена роутера. Изменения применяются сразу.</p>
+    <div class="cands" id="cands"></div>
+    <label class="check small"><input type="checkbox" id="show-all"> Показать все адаптеры, включая VPN</label>
+  </section>
+
+  <section class="sheet" id="sheet-wifi" aria-hidden="true" aria-labelledby="wifi-title">
+    <header class="sheet-head">
+      <button class="text-btn" data-back>Назад</button>
+      <h2 id="wifi-title">Сеть Wi-Fi</h2>
+      <button class="text-btn" id="wifi-rescan">Обновить</button>
+    </header>
+    <p class="hint" id="wifi-hint"></p>
+    <div class="nets" id="nets"></div>
+    <button class="wide-btn" id="wifi-settings">Открыть настройки Wi-Fi Windows</button>
+  </section>
+
+  <section class="sheet" id="sheet-settings" aria-hidden="true" aria-labelledby="settings-title">
+    <header class="sheet-head">
+      <h2 id="settings-title">Настройки</h2>
+      <button class="text-btn" data-close>Готово</button>
+    </header>
+    <label class="check"><input type="checkbox" id="autostart"> Запускать вместе с Windows</label>
+
+    <div class="field">
+      <label for="sensitive-link">Игры, звонки и мессенджеры через</label>
+      <select id="sensitive-link">
+        <option value="">Автоматически (самый стабильный)</option>
+      </select>
+    </div>
+
+    <h3>Игры, звонки и мессенджеры</h3>
+    <p class="hint">Все соединения этих программ всегда идут через стабильный источник, выбранный выше, и не переезжают.</p>
+    <div class="apps" id="apps-sensitive"></div>
+
+    <h3>Загрузки</h3>
+    <p class="hint">Соединения этих программ раскладываются по всем источникам.</p>
+    <div class="apps" id="apps-bulk"></div>
+
+    <div class="add-app">
+      <input id="proc-input" list="proc-list" placeholder="имя.exe" autocomplete="off" spellcheck="false" aria-label="Программа: имя файла или одна из запущенных">
+      <datalist id="proc-list"></datalist>
+      <button class="text-btn" id="add-sensitive">В игры</button>
+      <button class="text-btn" id="add-bulk">В загрузки</button>
+    </div>
+
+    <h3>Метрики сетевых адаптеров</h3>
+    <p class="hint">Если у адаптеров одинаковая метрика, Windows сама выбирает, кому отдать трафик мимо fespeed. «Исправить» ставит основному источнику 10, остальным 100 и попросит подтверждение администратора.</p>
+    <div class="row-btns">
+      <button class="text-btn" id="metrics-fix">Исправить</button>
+      <button class="text-btn" id="metrics-restore">Вернуть как было</button>
+    </div>
+  </section>
+
+  <section class="sheet" id="sheet-flows" aria-hidden="true" aria-labelledby="flows-title">
+    <header class="sheet-head">
+      <h2 id="flows-title">Потоки</h2>
+      <button class="text-btn" data-close>Готово</button>
+    </header>
+    <div class="flows" id="flows"></div>
+  </section>
+
+  <section class="overlay" id="overlay" aria-hidden="true">
+    <div class="overlay-body">
+      <svg class="mark big" viewBox="0 0 24 24" aria-hidden="true">
+        <path class="mobile" d="M3 14.5h3.5a3 3 0 0 0 3-3v-2a5.5 5.5 0 0 1 5.5-5.5h6" />
+        <path class="cable" d="M12.5 22v-12.5a2.5 2.5 0 0 1 2.5-2.5h6M12.5 14.5h6.5" />
+      </svg>
+      <h2 id="overlay-title"></h2>
+      <p id="overlay-text"></p>
+      <button class="primary-btn" id="overlay-action"></button>
+      <p class="overlay-error" id="overlay-error"></p>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

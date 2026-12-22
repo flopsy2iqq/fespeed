@@ -1,0 +1,33 @@
+# A tag vX.Y.Z builds fespeed.exe and publishes it. A tag with a suffix, such as
+# v0.1.0-beta.1, becomes a pre-release.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Build
+        shell: powershell
+        run: |
+          .\scripts\build.ps1 -Test -Version $env:GITHUB_REF_NAME.TrimStart('v')
+          $sum = (Get-FileHash bin\fespeed.exe -Algorithm SHA256).Hash.ToLower()
+          [IO.File]::WriteAllText("$PWD\bin\fespeed.exe.sha256", "$sum  fespeed.exe`n")
+      - name: Publish
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $extra = @()
+          if ($env:GITHUB_REF_NAME.Contains('-')) { $extra += '--prerelease' }
+          $notes = "docs\releases\$env:GITHUB_REF_NAME.md"
+          if (Test-Path $notes) { $extra += @('--notes-file', $notes) } else { $extra += '--generate-notes' }
+          gh release create $env:GITHUB_REF_NAME bin\fespeed.exe bin\fespeed.exe.sha256 THIRD_PARTY_NOTICES.txt --title "fespeed $env:GITHUB_REF_NAME" @extra
+          if ($LASTEXITCODE -ne 0) { throw "gh release create failed" }

@@ -1,0 +1,13 @@
+# Sensitive sites (spec 6.5): site keys (eTLD+1) whose flows are bound to one
+# link in both modes, so banks, government services and captchas see one IP.
+# Exact key match.
+gosuslugi.ru
+sberbank.ru
+sber.ru
+tbank.ru
+vtb.ru
+alfabank.ru
+hcaptcha.com
+recaptcha.net
+# Key of challenges.cloudflare.com (Cloudflare Turnstile and challenge pages).
+cloudflare.com
