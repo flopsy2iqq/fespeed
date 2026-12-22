@@ -66,6 +66,14 @@ func TestLoadRejectsUntrustedOwner(t *testing.T) {
 	if err := os.WriteFile(p, []byte(`{"version":1,"mode":"max"}`), 0o600); err != nil {
 		t.Fatal(err)
 	}
+	// An elevated process (a CI runner) creates files owned by Administrators.
+	user, err := processUser()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := windows.SetNamedSecurityInfo(p, windows.SE_FILE_OBJECT, windows.OWNER_SECURITY_INFORMATION, user, nil, nil, nil); err != nil {
+		t.Fatal(err)
+	}
 	saved := fileOwnerTrusted
 	t.Cleanup(func() { fileOwnerTrusted = saved })
 	fileOwnerTrusted = func(sid *windows.SID) bool {

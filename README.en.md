@@ -69,15 +69,15 @@ modes.
 ## How it works
 
 ```mermaid
-flowchart LR
-  A[Programs] --> T[Wintun adapter]
-  T --> S[gVisor network stack]
-  S --> B{Pick a source}
-  B -->|bulk: the faster one| C[Cable]
-  B -->|bulk: the faster one| M[Phone]
-  B -->|games and calls: the steadier one| C
-  C --> I((Internet))
-  M --> I
+flowchart TB
+  A[Programs] --> T[Wintun adapter and gVisor network stack]
+  T --> B{What kind of connection?}
+  B -->|download, site, video| F[The faster source]
+  B -->|game, call| S[The steadier source]
+  F --> C[Cable]
+  F --> M[Phone]
+  S --> C
+  S -.-> M
 ```
 
 A service routes IPv4 traffic into a virtual adapter, works out the program, site and kind of load
