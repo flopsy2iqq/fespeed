@@ -1,8 +1,8 @@
 <p align="center"><img src="docs/assets/banner.en.png" alt="fespeed: cable and mobile internet at the same time" width="100%"></p>
 
 <p align="center">
-  <a href="https://github.com/flopsy2iqq/fespeed-app/actions/workflows/ci.yml"><img src="https://github.com/flopsy2iqq/fespeed-app/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/flopsy2iqq/fespeed-app/releases"><img src="https://img.shields.io/github/v/release/flopsy2iqq/fespeed-app?include_prereleases&label=release&color=2f6fe4" alt="Release"></a>
+  <a href="https://github.com/flopsy2iqq/fespeed/actions/workflows/ci.yml"><img src="https://github.com/flopsy2iqq/fespeed/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/flopsy2iqq/fespeed/releases"><img src="https://img.shields.io/github/v/release/flopsy2iqq/fespeed?include_prereleases&label=release&color=2f6fe4" alt="Release"></a>
   <img src="https://img.shields.io/badge/Windows-10%20x64-2f6fe4" alt="Windows 10 x64">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-e0901c" alt="MIT license"></a>
 </p>
@@ -41,7 +41,7 @@ subscription. The interface is in Russian.
 
 ## Install
 
-1. Download `fespeed.exe` from [Releases](https://github.com/flopsy2iqq/fespeed-app/releases).
+1. Download `fespeed.exe` from [Releases](https://github.com/flopsy2iqq/fespeed/releases).
 2. Run it. The file is not code-signed, so SmartScreen may warn you: "More info", then "Run anyway".
    Its SHA-256 checksum is next to it in the release.
 3. Press «Установить» (Install). Windows asks for administrator rights once, to install the service.
@@ -137,8 +137,8 @@ play.
 You need Go 1.26.3 or newer. No C compiler and no npm.
 
 ```powershell
-git clone https://github.com/flopsy2iqq/fespeed-app
-cd fespeed-app
+git clone https://github.com/flopsy2iqq/fespeed
+cd fespeed
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build.ps1 -Test
 ```
 

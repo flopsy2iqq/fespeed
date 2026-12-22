@@ -1,8 +1,8 @@
 <p align="center"><img src="docs/assets/banner.png" alt="fespeed: кабельный и мобильный интернет одновременно" width="100%"></p>
 
 <p align="center">
-  <a href="https://github.com/flopsy2iqq/fespeed-app/actions/workflows/ci.yml"><img src="https://github.com/flopsy2iqq/fespeed-app/actions/workflows/ci.yml/badge.svg" alt="Проверка"></a>
-  <a href="https://github.com/flopsy2iqq/fespeed-app/releases"><img src="https://img.shields.io/github/v/release/flopsy2iqq/fespeed-app?include_prereleases&label=%D0%B2%D1%8B%D0%BF%D1%83%D1%81%D0%BA&color=2f6fe4" alt="Выпуск"></a>
+  <a href="https://github.com/flopsy2iqq/fespeed/actions/workflows/ci.yml"><img src="https://github.com/flopsy2iqq/fespeed/actions/workflows/ci.yml/badge.svg" alt="Проверка"></a>
+  <a href="https://github.com/flopsy2iqq/fespeed/releases"><img src="https://img.shields.io/github/v/release/flopsy2iqq/fespeed?include_prereleases&label=%D0%B2%D1%8B%D0%BF%D1%83%D1%81%D0%BA&color=2f6fe4" alt="Выпуск"></a>
   <img src="https://img.shields.io/badge/Windows-10%20x64-2f6fe4" alt="Windows 10 x64">
   <a href="LICENSE"><img src="https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-MIT-e0901c" alt="Лицензия MIT"></a>
 </p>
@@ -42,7 +42,7 @@ fespeed держит кабель провайдера и мобильный и�
 
 ## Установка
 
-1. Скачайте `fespeed.exe` со страницы [выпусков](https://github.com/flopsy2iqq/fespeed-app/releases).
+1. Скачайте `fespeed.exe` со страницы [выпусков](https://github.com/flopsy2iqq/fespeed/releases).
 2. Запустите его. Файл без цифровой подписи, поэтому SmartScreen может предупредить: «Подробнее»,
    затем «Выполнить в любом случае». Контрольная сумма SHA-256 лежит рядом с файлом в выпуске.
 3. Нажмите «Установить». Windows один раз попросит права администратора, чтобы поставить службу.
@@ -137,8 +137,8 @@ Windows отвечает на установку адаптера ошибкой
 Нужен Go 1.26.3 или новее. Компилятор C и npm не нужны.
 
 ```powershell
-git clone https://github.com/flopsy2iqq/fespeed-app
-cd fespeed-app
+git clone https://github.com/flopsy2iqq/fespeed
+cd fespeed
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build.ps1 -Test
 ```
 
