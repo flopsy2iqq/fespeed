@@ -6,6 +6,7 @@
   <img src="https://img.shields.io/badge/Windows-10%20x64-2f6fe4" alt="Windows 10 x64">
   <a href="LICENSE"><img src="https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-MIT-e0901c" alt="Лицензия MIT"></a>
   <a href="https://ko-fi.com/flopsy2iq"><img src="https://img.shields.io/badge/Ko--fi-%D0%BF%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D1%82%D1%8C-ff5e5b?logo=kofi&logoColor=white" alt="Поддержать на Ko-fi"></a>
+  <a href="https://www.patreon.com/c/flopsy2iq"><img src="https://img.shields.io/badge/Patreon-%D0%BF%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D1%82%D1%8C-ff424d?logo=patreon&logoColor=white" alt="Поддержать на Patreon"></a>
 </p>
 
 <p align="center"><b>Русский</b> · <a href="README.en.md">English</a></p>
@@ -155,7 +156,7 @@ python -m http.server 8765 --bind 127.0.0.1 --directory internal/gui/frontend
 ## Поддержать
 
 fespeed бесплатный, в нём нет рекламы и платных функций. Если он вам пригодился, можно поддержать
-автора на [Ko-fi](https://ko-fi.com/flopsy2iq).
+автора на [Ko-fi](https://ko-fi.com/flopsy2iq) или [Patreon](https://www.patreon.com/c/flopsy2iq).
 
 ## Лицензия
 
